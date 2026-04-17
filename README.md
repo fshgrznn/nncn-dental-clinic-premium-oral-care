@@ -21,13 +21,13 @@ View your app in AI Studio: https://ai.studio/apps/112c1ea9-7216-4398-8e04-6e40b
 
 ## Publish to GitHub Pages
 
-1. Create a new empty GitHub repository.
-2. Initialize Git locally and push this folder to the `main` branch:
-   `git init`
-   `git add .`
-   `git commit -m "Initial commit"`
-   `git branch -M main`
-   `git remote add origin https://github.com/<your-username>/<your-repo>.git`
-   `git push -u origin main`
-3. In GitHub, open `Settings` -> `Pages` and set `Source` to `GitHub Actions`.
-4. Every push to `main` will build and deploy the site automatically with the workflow in `.github/workflows/deploy-pages.yml`.
+This repo is configured for branch-based GitHub Pages publishing from the `docs/` folder on `main`.
+
+1. Build the Pages output:
+   `npm run build:pages`
+2. Commit and push the updated `docs/` folder:
+   `git add docs package.json`
+   `git commit -m "Update GitHub Pages build"`
+   `git push`
+
+GitHub Pages will publish the site from `main` -> `/docs`.
